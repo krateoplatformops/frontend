@@ -1,4 +1,7 @@
-FROM node:24.2.0-alpine3.22 as react-build
+# The build stage only emits static files (dist/), identical for every
+# platform: run it natively on the builder instead of under qemu, where Node
+# crashes (Illegal instruction) and hangs the arm64 build.
+FROM --platform=$BUILDPLATFORM node:24.2.0-alpine3.22 as react-build
 LABEL maintainer "Krateo <contact@krateo.io>"
 
 ARG VERSION

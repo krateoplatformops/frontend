@@ -12,6 +12,7 @@ jobs:
   build:
     name: Build and NOT Push
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
       packages: write
@@ -42,6 +43,7 @@ jobs:
   crds:
     name: Generate crds
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     needs:
       - build
     permissions:
